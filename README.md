@@ -17,6 +17,7 @@ This repository documents my daily learning and practical exercises in MySQL.
 |---------|-------|--------|
 | Day 01 | MySQL Basics and Constraints | Completed |
 | Day 01 Follow-up | UPDATE, DELETE, ALTER TABLE, WHERE, LIKE, ORDER BY, GROUP BY, JOIN | Completed |
+| Day 01 Scenario | CityCare Hospital database design | Completed |
 | Day 02 | DML Commands | Pending |
 | Day 03 | SELECT Queries | Pending |
 | Day 04 | SQL Operators | Pending |
