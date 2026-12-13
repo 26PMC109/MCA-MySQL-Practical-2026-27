@@ -4,6 +4,8 @@
 
 **Script:** [Session1_13A_26PMC109.sql](Session1_13A_26PMC109.sql)
 
+**MySQL Server version:** 8.0.46 (screenshots taken in MySQL Workbench 8.0 CE)
+
 ## Topics covered
 
 - CREATE INDEX, CREATE UNIQUE INDEX, composite index, DROP INDEX, SHOW INDEX
@@ -27,8 +29,14 @@ Day01_MySQL_Basics and Day01_followup. Because the Follow-up (Exercise 7) droppe
 | Q4 | `DROP INDEX idx_student_name ON student;` | No longer listed in SHOW INDEX |
 | Q5 | Written answer | PRIMARY KEY: one per table, no NULL. UNIQUE index: many per table, NULLs allowed |
 
+![Q1 - SHOW INDEX FROM student](screenshots/01_show_index_student.png)
+
 **Q3:** a composite index keeps department_id and status sorted together, so
 `WHERE department_id = 1 AND status = 'Active'` can find the rows without scanning the whole table.
+
+![Q2 - Error 1062 on duplicate course code](screenshots/02_unique_index_error.png)
+
+![Q3 - composite index idx_dept_status](screenshots/03_composite_index.png)
 
 ## Part B: ALTER TABLE (Q6-Q12)
 
@@ -42,12 +50,24 @@ Day01_MySQL_Basics and Day01_followup. Because the Follow-up (Exercise 7) droppe
 | Q11 | `ALTER TABLE student DROP COLUMN mobile_number;` | Column removed |
 | Q12 | `ALTER TABLE course RENAME TO course_master;` and back | SHOW TABLES shows course_master, then course again |
 
+![Q7 - phone placed after email](screenshots/04_describe_after_alter.png)
+
+![Q9 - Error 3819 CHECK constraint violated](screenshots/05_check_error.png)
+
+![Q10 - Mathematics gets default building](screenshots/06_default_building.png)
+
+![Q12 - course renamed to course_master](screenshots/07_rename_table.png)
+
 ## Part C: TRUNCATE TABLE (Q13-Q15)
 
 | Q | Statement | Result |
 |---|-----------|--------|
 | Q13 | `CREATE TABLE department_copy AS SELECT * FROM department;` + 3 rows + `TRUNCATE` | `SELECT COUNT(*)` = 0 |
 | Q15 | `TRUNCATE TABLE department;` | **Error 1701** Cannot truncate a table referenced in a foreign key constraint |
+
+![Q13 - COUNT is 0 after TRUNCATE](screenshots/08_truncate_count.png)
+
+![Q15 - Error 1701](screenshots/09_truncate_fk_error.png)
 
 **Q14: TRUNCATE vs DELETE**
 
@@ -75,6 +95,11 @@ the FOREIGN KEY, truncate, and add it back. Turning off FOREIGN_KEY_CHECKS can l
   add publisher, rename it to publisher_name. The final book table has 6 columns.
 - **Q20:** `TRUNCATE TABLE book;` removed all rows. The next book inserted received
   book_id = 1, which proves AUTO_INCREMENT was reset. DELETE would have kept the counter.
+
+![Q19 - final structure of book](screenshots/10_describe_book.png)
+
+![Q20 - book_id restarts at 1 after TRUNCATE](screenshots/11_book_reset.png)
+
 - **Q21:** ALTER TABLE keeps the data, indexes, constraints and links to other tables.
   DROP + recreate loses them. Drop and recreate is only acceptable for empty or test tables.
 
@@ -85,6 +110,7 @@ the FOREIGN KEY, truncate, and add it back. Turning off FOREIGN_KEY_CHECKS can l
 | Error code | Question | Meaning |
 |------------|----------|---------|
 | 1062 | Q2 | Duplicate value in a UNIQUE column |
+| 1831 (warning) | Q2 | Duplicate index: course_code already had a UNIQUE index, so idx_course_code is a second copy |
 | 3819 | Q9 | CHECK constraint violated |
 | 1701 | Q15 | Cannot TRUNCATE a table referenced by a FOREIGN KEY |
 | 3730 | Q18 | Cannot DROP a table referenced by a FOREIGN KEY |
