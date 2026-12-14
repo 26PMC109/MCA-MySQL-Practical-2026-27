@@ -10,8 +10,8 @@
 
 | File | Topic | Status |
 |------|-------|--------|
-| Day-00-Setup.sql | Create database and tables | Pending |
-| Day-01-Insert.sql | INSERT | Pending |
+| Day-00-Setup.sql | Create database and tables | Completed |
+| Day-01-Insert.sql | INSERT | Completed |
 | Day-02-Update.sql | UPDATE | Pending |
 | Day-03-Delete.sql | DELETE | Pending |
 | Day-04-Insert-Subquery.sql | INSERT using subquery | Pending |
